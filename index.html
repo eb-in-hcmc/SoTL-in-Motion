@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SoTL in Motion — RMIT University Vietnam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rmit-red: #E60028;
+    --rmit-red-dark: #B8001F;
+    --rmit-navy: #000054;
+    --rmit-navy-light: #1a1a6b;
+    --rmit-orange: #FC9147;
+    --rmit-yellow: #FAC800;
+    --ink: #000054;
+    --ink-soft: #3a3a6e;
+    --muted: #6b6b85;
+    --line: #d8d8e0;
+    --line-soft: #ebebf0;
+    --surface: #ffffff;
+    --surface-alt: #f7f7fa;
+    --surface-tint: #fafafe;
+    --radius-sm: 4px;
+    --radius: 8px;
+    --radius-lg: 12px;
+    --shadow-sm: 0 1px 2px rgba(0,0,84,0.04);
+    --shadow: 0 4px 24px rgba(0,0,84,0.06);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Source Serif 4', Georgia, serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  header.site-header {
+    background: rgba(255,255,255,0.96);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .nav-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+    background: var(--rmit-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: white;
+    font-size: 14px;
+  }
+  .brand-text .top {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--rmit-navy);
+  }
+  .brand-text .sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .hero {
+    position: relative;
+    padding: 88px 0 96px;
+    background: linear-gradient(180deg, var(--surface) 0%, var(--surface-tint) 100%);
+    overflow: hidden;
+  }
+  .hero-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(48px, 6.5vw, 84px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: var(--rmit-navy);
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rmit-red);
+  }
+  .hero-lede {
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 560px;
+  }
+
+  .hadid-composition {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 1;
+    margin-left: auto;
+  }
+  .hadid-svg { width: 100%; height: 100%; overflow: visible; }
+  .hadid-svg .flow-shape {
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+  .hadid-composition:hover .flow-1 { transform: translate(-6px, -8px) rotate(-2deg); }
+  .hadid-composition:hover .flow-2 { transform: translate(8px, -4px) rotate(3deg); }
+  .hadid-composition:hover .flow-3 { transform: translate(-4px, 6px) rotate(-1.5deg); }
+  .hadid-composition:hover .flow-4 { transform: translate(6px, 8px) rotate(2deg); }
+  .hadid-composition:hover .flow-5 { transform: translate(0, -3px) rotate(0.5deg); }
+  .hadid-composition:hover .flow-arc { transform: rotate(8deg); }
+  @keyframes hadidDrift1 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-2px, -3px); } }
+  @keyframes hadidDrift2 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3px, 2px); } }
+  @keyframes hadidDrift3 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-2px, 3px); } }
+  .hadid-svg .flow-1 { animation: hadidDrift1 7s ease-in-out infinite; }
+  .hadid-svg .flow-3 { animation: hadidDrift2 8s ease-in-out infinite; }
+  .hadid-svg .flow-4 { animation: hadidDrift3 9s ease-in-out infinite; }
+
+  .intro-strip {
+    background: var(--rmit-navy);
+    color: white;
+    padding: 64px 0;
+  }
+  .strip-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+  }
+  .strip-item .num {
+    font-family: var(--font-serif);
+    font-size: 56px;
+    font-style: italic;
+    color: var(--rmit-red);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .strip-item h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .strip-item p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .form-section {
+    padding: 88px 0;
+    background: var(--surface-alt);
+  }
+  .form-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .section-head {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .section-head .kicker {
+    display: inline-block;
+    background: var(--rmit-red);
+    color: white;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .section-head h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--rmit-navy);
+    margin: 0 auto 16px;
+    max-width: 760px;
+  }
+  .section-head h2 em {
+    font-style: italic;
+    color: var(--rmit-red);
+  }
+  .section-head p {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  .progress-bar {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 32px;
+    padding: 12px;
+    background: white;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 92px;
+    z-index: 10;
+  }
+  .progress-step {
+    flex: 1;
+    padding: 8px 12px;
+    text-align: center;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .progress-step .step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--line);
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .progress-step.active { color: var(--rmit-navy); background: var(--surface-alt); }
+  .progress-step.active .step-num { background: var(--rmit-red); color: white; }
+  .progress-step.complete .step-num { background: var(--rmit-navy); color: white; }
+  .progress-step.complete .step-num::before { content: '✓'; font-size: 12px; }
+  .progress-step.complete .step-num span { display: none; }
+
+  .form-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 48px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .form-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rmit-red) 0%, var(--rmit-orange) 50%, var(--rmit-yellow) 100%);
+  }
+  .form-step { display: none; animation: fadeIn 0.4s ease; }
+  .form-step.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .step-header {
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .step-header .step-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--rmit-red);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .step-header h3 {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--rmit-navy);
+  }
+  .step-header p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .info-callout {
+    background: #fafafe;
+    border-left: 3px solid var(--rmit-red);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 18px 22px;
+    margin-bottom: 28px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .info-callout strong {
+    color: var(--rmit-navy);
+    font-weight: 600;
+  }
+
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 28px;
+  }
+  .field { position: relative; }
+  .field.full { grid-column: 1 / -1; }
+  label.field-label {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--rmit-navy);
+    margin-bottom: 8px;
+  }
+  label.field-label .req { color: var(--rmit-red); font-weight: 700; }
+  label.field-label .hint {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 12px;
+    margin-left: auto;
+  }
+  .input-wrap { position: relative; }
+  input[type="text"], input[type="email"], input[type="number"], textarea {
+    width: 100%;
+    background: white;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    color: var(--rmit-navy);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input:hover, textarea:hover { border-color: #b8b8c8; }
+  input:focus, textarea:focus {
+    border-color: var(--rmit-red);
+    box-shadow: 0 0 0 4px rgba(230,0,40,0.08);
+  }
+  textarea { resize: vertical; min-height: 100px; line-height: 1.55; font-family: var(--font-sans); }
+  ::placeholder { color: #a0a0b0; }
+  .char-counter {
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    font-size: 11px;
+    color: var(--muted);
+    background: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  .repeater { display: flex; flex-direction: column; gap: 10px; }
+  .repeater-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .repeater-item input { flex: 1; }
+  .repeater-remove {
+    flex-shrink: 0;
+    width: 40px;
+    height: 44px;
+    border: 1.5px solid var(--line);
+    background: white;
+    color: var(--muted);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .repeater-remove:hover {
+    border-color: var(--rmit-red);
+    color: var(--rmit-red);
+    background: #fff5f6;
+  }
+  .repeater-item:only-child .repeater-remove {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .repeater-add {
+    align-self: flex-start;
+    background: transparent;
+    border: 1.5px dashed var(--line);
+    color: var(--rmit-navy);
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-top: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .repeater-add:hover {
+    border-color: var(--rmit-red);
+    color: var(--rmit-red);
+    background: #fff8f9;
+  }
+
+  .card-radios {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+  .card-radios label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: white;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .card-radios label:hover {
+    border-color: var(--rmit-red);
+    background: #fff8f9;
+  }
+  .card-radios input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .card-radios .check {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    flex-shrink: 0;
+    position: relative;
+  }
+  .card-radios label.selected {
+    border-color: var(--rmit-red);
+    background: #fff5f6;
+    box-shadow: 0 0 0 4px rgba(230,0,40,0.08);
+  }
+  .card-radios label.selected .check {
+    border-color: var(--rmit-red);
+    background: var(--rmit-red);
+  }
+  .card-radios label.selected .check::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+  }
+  .card-radios .opt-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--rmit-navy);
+    line-height: 1.3;
+  }
+  .card-radios .opt-sub {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  .field.error input, .field.error textarea {
+    border-color: var(--rmit-red);
+    background: #fff5f6;
+  }
+  .field-error {
+    font-size: 12px;
+    color: var(--rmit-red);
+    margin-top: 6px;
+    display: none;
+  }
+  .field.error .field-error { display: block; }
+
+  .step-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-soft);
+    gap: 16px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--rmit-red); color: white; }
+  .btn-primary:hover {
+    background: var(--rmit-red-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(230,0,40,0.25);
+  }
+  .btn-primary:disabled {
+    background: var(--line);
+    color: var(--muted);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  .btn-secondary {
+    background: white;
+    color: var(--rmit-navy);
+    border: 1.5px solid var(--line);
+  }
+  .btn-secondary:hover { border-color: var(--rmit-navy); background: var(--surface-alt); }
+  .btn-secondary.hidden { visibility: hidden; }
+
+  .review-list {
+    background: var(--surface-alt);
+    border-radius: var(--radius);
+    padding: 8px;
+    margin-bottom: 24px;
+  }
+  .review-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .review-row:last-child { border-bottom: none; }
+  .review-row .lbl {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .review-row .val {
+    font-size: 15px;
+    color: var(--rmit-navy);
+    line-height: 1.5;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+  }
+  .review-row .val.empty {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .conf-section {
+    padding: 72px 0;
+    background: white;
+    border-top: 1px solid var(--line);
+  }
+  .conf-wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .conf-banner {
+    padding: 40px 44px;
+    background: linear-gradient(135deg, var(--rmit-navy) 0%, var(--rmit-navy-light) 100%);
+    border-radius: var(--radius-lg);
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .conf-banner::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -30px;
+    width: 200px; height: 200px;
+    background: var(--rmit-red);
+    border-radius: 50%;
+    opacity: 0.18;
+  }
+  .conf-banner::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    right: 80px;
+    width: 140px; height: 140px;
+    background: var(--rmit-yellow);
+    border-radius: 50%;
+    opacity: 0.14;
+  }
+  .conf-banner .text { position: relative; z-index: 1; }
+  .conf-banner .badge {
+    display: inline-block;
+    background: var(--rmit-red);
+    color: white;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    margin-bottom: 14px;
+  }
+  .conf-banner h4 {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 500;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .conf-banner p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.78);
+    margin: 0 0 18px;
+    line-height: 1.55;
+  }
+  /* CTA stack — primary "Submit an Abstract" + secondary "Conference details" */
+  .conf-ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+  .conf-cta {
+    padding: 14px 24px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    min-width: 200px;
+  }
+  .conf-cta.primary {
+    background: var(--rmit-red);
+    color: white;
+  }
+  .conf-cta.primary:hover {
+    background: var(--rmit-red-dark);
+    transform: translateX(4px);
+    box-shadow: 0 8px 24px rgba(230,0,40,0.35);
+  }
+  .conf-cta.secondary {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .conf-cta.secondary:hover {
+    background: white;
+    color: var(--rmit-navy);
+    transform: translateX(4px);
+  }
+
+  .success-screen {
+    display: none;
+    padding: 80px 48px;
+    text-align: center;
+    animation: fadeIn 0.5s;
+  }
+  .success-screen.show { display: block; }
+  .success-icon {
+    width: 88px;
+    height: 88px;
+    background: var(--rmit-red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+    animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes scaleIn { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+  .success-icon svg {
+    width: 40px; height: 40px;
+    stroke: white;
+    stroke-width: 3;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .success-icon svg path {
+    stroke-dasharray: 50;
+    stroke-dashoffset: 50;
+    animation: drawCheck 0.5s 0.4s forwards ease;
+  }
+  @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+  .success-screen h3 {
+    font-family: var(--font-serif);
+    font-size: 40px;
+    font-weight: 500;
+    color: var(--rmit-navy);
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .success-screen h3 em {
+    font-style: italic;
+    color: var(--rmit-red);
+  }
+  .success-screen p {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+  }
+  .success-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  footer.site-footer {
+    background: var(--rmit-navy);
+    color: white;
+    padding: 56px 0 32px;
+  }
+  .footer-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 64px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-top h4 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    color: white;
+  }
+  .footer-top p, .footer-top a {
+    color: rgba(255,255,255,0.65);
+    font-size: 14px;
+    line-height: 1.7;
+    text-decoration: none;
+    display: block;
+  }
+  .footer-top a:hover { color: white; }
+  .footer-top .contact-name {
+    color: rgba(255,255,255,0.92);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .footer-bottom {
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .hero-wrap { grid-template-columns: 1fr; gap: 56px; }
+    .hadid-composition { max-width: 320px; margin: 0 auto; }
+    .strip-wrap { grid-template-columns: 1fr; gap: 32px; }
+    .field-grid { grid-template-columns: 1fr; }
+    .review-row { grid-template-columns: 1fr; gap: 4px; }
+    .conf-banner { grid-template-columns: 1fr; }
+    .conf-ctas { flex-direction: row; flex-wrap: wrap; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .form-card { padding: 32px 24px; }
+    .progress-bar { top: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div class="brand-text">
+        <div class="top">RMIT University Vietnam</div>
+        <div class="sub">Scholarship of Teaching &amp; Learning</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-wrap">
+    <div>
+      <h1>SoTL<br><em>in motion</em>.</h1>
+      <p class="hero-lede">
+        As we grow support for the Scholarship of Teaching and Learning at RMIT Vietnam, we want to learn about work-in-progress as well as completed work that is circulating. Share details below to make your efforts visible.
+      </p>
+    </div>
+
+    <div class="hadid-composition" aria-hidden="true">
+      <svg class="hadid-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="hadid-frame">
+            <rect x="0" y="0" width="400" height="400" rx="8"/>
+          </clipPath>
+        </defs>
+        <g clip-path="url(#hadid-frame)">
+          <path class="flow-shape flow-5" d="M -20,260 Q 100,180 220,240 T 420,200 L 420,420 L -20,420 Z" fill="#FAC800" opacity="0.92"/>
+          <path class="flow-shape flow-1" d="M -30,40 Q 80,10 180,90 Q 280,170 420,120 L 420,-20 L -30,-20 Z" fill="#E60028"/>
+          <path class="flow-shape flow-2" d="M -20,180 Q 120,80 240,180 Q 340,260 420,220 L 420,300 Q 320,360 200,300 Q 80,240 -20,310 Z" fill="#000054"/>
+          <path class="flow-shape flow-3" d="M 80,420 Q 160,300 280,340 Q 380,370 420,420 Z" fill="#FC9147"/>
+          <path class="flow-shape flow-4" d="M -20,90 Q 100,40 220,110 Q 340,180 420,140 L 420,170 Q 330,210 210,150 Q 90,90 -20,140 Z" fill="#B8001F" opacity="0.85"/>
+          <path class="flow-shape flow-arc" d="M 30,360 Q 140,200 280,280 Q 360,320 380,360" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" opacity="0.85" style="transform-origin: 200px 320px;"/>
+          <path class="flow-shape" d="M 60,380 Q 160,240 290,300" fill="none" stroke="#000054" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="intro-strip">
+  <div class="strip-wrap">
+    <div class="strip-item">
+      <div class="num">01</div>
+      <h3>Share what's stirring</h3>
+      <p>Projects in early shape, drafts, and questions you're sitting with — all welcome here.</p>
+    </div>
+    <div class="strip-item">
+      <div class="num">02</div>
+      <h3>Or what's travelled</h3>
+      <p>Disseminated work that has taken on new life — conferences, workshops, new collaborators.</p>
+    </div>
+    <div class="strip-item">
+      <div class="num">03</div>
+      <h3>Or pass it on</h3>
+      <p>If this isn't yours, share the link with a colleague whose work belongs here.</p>
+    </div>
+  </div>
+</section>
+
+<section class="form-section">
+  <div class="form-wrap">
+    <div class="section-head">
+      <span class="kicker">Submission Form</span>
+      <h2>Share your <em>SoTL work</em> — whether in progress or circulating.</h2>
+      <p>Edit your answers any time before submitting.</p>
+    </div>
+
+    <div class="progress-bar" id="progressBar">
+      <div class="progress-step active" data-step="1">
+        <span class="step-num"><span>1</span></span>
+        <span>About you</span>
+      </div>
+      <div class="progress-step" data-step="2">
+        <span class="step-num"><span>2</span></span>
+        <span>Your project</span>
+      </div>
+      <div class="progress-step" data-step="3">
+        <span class="step-num"><span>3</span></span>
+        <span>Community</span>
+      </div>
+      <div class="progress-step" data-step="4">
+        <span class="step-num"><span>4</span></span>
+        <span>Review</span>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form id="sotlForm" novalidate>
+
+        <div class="form-step active" data-step="1">
+          <div class="step-header">
+            <div class="step-eyebrow">Step 1 of 4</div>
+            <h3>About you</h3>
+            <p>So we know who's behind the work.</p>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label class="field-label">Name <span class="req">*</span></label>
+              <input type="text" name="name" required placeholder="Your full name" />
+              <div class="field-error">Please enter your name</div>
+            </div>
+            <div class="field">
+              <label class="field-label">Email <span class="req">*</span></label>
+              <input type="email" name="email" required placeholder="you@rmit.edu.vn" />
+              <div class="field-error">Please enter a valid email</div>
+            </div>
+            <div class="field">
+              <label class="field-label">Role <span class="hint">Title or affiliation</span></label>
+              <input type="text" name="role" placeholder="e.g. Senior Lecturer" />
+            </div>
+            <div class="field">
+              <label class="field-label">Years at RMIT Vietnam</label>
+              <input type="number" name="years" min="0" step="0.5" placeholder="e.g. 3" />
+            </div>
+          </div>
+          <div class="step-nav">
+            <button type="button" class="btn btn-secondary hidden">← Back</button>
+            <button type="button" class="btn btn-primary" data-action="next">Continue →</button>
+          </div>
+        </div>
+
+        <div class="form-step" data-step="2">
+          <div class="step-header">
+            <div class="step-eyebrow">Step 2 of 4</div>
+            <h3>Your project</h3>
+            <p>What you're working on, what shaped it, where it's gone.</p>
+          </div>
+
+          <div class="info-callout">
+            <strong>A SoTL project</strong> explores some aspect of teaching and learning with attention to scholarly sources, local context, and multilevel analysis. You may explore literature on a topic relevant to your practice, redesign curricula informed by research, evaluate an intervention, or collaborate to scale up a tested approach.
+          </div>
+
+          <div class="field-grid">
+            <div class="field full">
+              <label class="field-label">Are you working on a SoTL project? <span class="req">*</span></label>
+              <div class="card-radios" data-name="working">
+                <label>
+                  <input type="radio" name="working" value="Yes — in progress" />
+                  <span class="check"></span>
+                  <span>
+                    <div class="opt-text">Yes — in progress</div>
+                    <div class="opt-sub">Currently underway</div>
+                  </span>
+                </label>
+                <label>
+                  <input type="radio" name="working" value="Completed & circulating" />
+                  <span class="check"></span>
+                  <span>
+                    <div class="opt-text">Completed &amp; circulating</div>
+                    <div class="opt-sub">Disseminated, taking new life</div>
+                  </span>
+                </label>
+                <label>
+                  <input type="radio" name="working" value="Interested but not yet" />
+                  <span class="check"></span>
+                  <span>
+                    <div class="opt-text">Interested, not yet</div>
+                    <div class="opt-sub">Curious or planning</div>
+                  </span>
+                </label>
+              </div>
+              <div class="field-error">Please select an option</div>
+            </div>
+
+            <div class="field full">
+              <label class="field-label">What launched your interest? <span class="hint">The inspiration for further inquiry.</span></label>
+              <div class="input-wrap">
+                <textarea name="launched" maxlength="600" placeholder="The origin story, briefly."></textarea>
+                <span class="char-counter" data-target="launched">0 / 600</span>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label class="field-label">Format for dissemination</label>
+              <input type="text" name="format" placeholder="e.g. conference paper, workshop, journal article, podcast" />
+            </div>
+
+            <div class="field full">
+              <label class="field-label">What defines SoTL for you? <span class="hint">In a sentence or two</span></label>
+              <div class="input-wrap">
+                <textarea name="defines" maxlength="500" placeholder="Your working definition."></textarea>
+                <span class="char-counter" data-target="defines">0 / 500</span>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label class="field-label">Links, citations, workshops &amp; outreach <span class="hint">One project per entry</span></label>
+              <div class="repeater" id="artifactsRepeater" data-name="artifacts">
+                <div class="repeater-item">
+                  <input type="text" name="artifact" placeholder="Project title, date, citation, or link" />
+                  <button type="button" class="repeater-remove" aria-label="Remove entry">×</button>
+                </div>
+              </div>
+              <button type="button" class="repeater-add" data-target="artifactsRepeater">+ Add another project</button>
+            </div>
+
+            <div class="field full">
+              <label class="field-label">Collaborators <span class="hint">Who are you working with?</span></label>
+              <div class="repeater" id="collaboratorsRepeater" data-name="collaborators">
+                <div class="repeater-item">
+                  <input type="text" name="collaborator" placeholder="Name, role, and/or institution" />
+                  <button type="button" class="repeater-remove" aria-label="Remove entry">×</button>
+                </div>
+              </div>
+              <button type="button" class="repeater-add" data-target="collaboratorsRepeater">+ Add another collaborator</button>
+            </div>
+          </div>
+
+          <div class="step-nav">
+            <button type="button" class="btn btn-secondary" data-action="prev">← Back</button>
+            <button type="button" class="btn btn-primary" data-action="next">Continue →</button>
+          </div>
+        </div>
+
+        <div class="form-step" data-step="3">
+          <div class="step-header">
+            <div class="step-eyebrow">Step 3 of 4</div>
+            <h3>Community</h3>
+            <p>How you'd like to connect with the wider SoTL group.</p>
+          </div>
+          <div class="field-grid">
+            <div class="field full">
+              <label class="field-label">Join the SoTL in Motion Group? <span class="hint">Formerly V1300</span></label>
+              <div class="card-radios" data-name="join">
+                <label>
+                  <input type="radio" name="join" value="Yes" />
+                  <span class="check"></span>
+                  <span>
+                    <div class="opt-text">Yes, sign me up</div>
+                    <div class="opt-sub">Add me to the group</div>
+                  </span>
+                </label>
+                <label>
+                  <input type="radio" name="join" value="No" />
+                  <span class="check"></span>
+                  <span>
+                    <div class="opt-text">Not at this time</div>
+                    <div class="opt-sub">Maybe later</div>
+                  </span>
+                </label>
+                <label>
+                  <input type="radio" name="join" value="Already a member" />
+                  <span class="check"></span>
+                  <span>
+                    <div class="opt-text">Already a member</div>
+                    <div class="opt-sub">I'm in the group</div>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label class="field-label">Present at the SoTL Conference in Melbourne?</label>
+              <div class="card-radios" data-name="conference">
+                <label>
+                  <input type="radio" name="conference" value="Will submit abstract by 10 June" />
+                  <span class="check"></span>
+                  <span>
+                    <div class="opt-text">I will submit an abstract by June 10</div>
+                    <div class="opt-sub">Ready to present</div>
+                  </span>
+                </label>
+                <label>
+                  <input type="radio" name="conference" value="Will attend information session" />
+                  <span class="check"></span>
+                  <span>
+                    <div class="opt-text">I'll attend an information session</div>
+                    <div class="opt-sub">Want to learn more first</div>
+                  </span>
+                </label>
+                <label>
+                  <input type="radio" name="conference" value="Not this time" />
+                  <span class="check"></span>
+                  <span>
+                    <div class="opt-text">Not this time</div>
+                    <div class="opt-sub">Will skip</div>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="step-nav">
+            <button type="button" class="btn btn-secondary" data-action="prev">← Back</button>
+            <button type="button" class="btn btn-primary" data-action="next">Review →</button>
+          </div>
+        </div>
+
+        <div class="form-step" data-step="4">
+          <div class="step-header">
+            <div class="step-eyebrow">Step 4 of 4</div>
+            <h3>Review &amp; submit</h3>
+            <p>Have one last look. Click any earlier step to edit.</p>
+          </div>
+          <div class="review-list" id="reviewList"></div>
+          <div class="step-nav">
+            <button type="button" class="btn btn-secondary" data-action="prev">← Back</button>
+            <button type="submit" class="btn btn-primary" id="submitBtn">Submit to SoTL in Motion →</button>
+          </div>
+        </div>
+
+      </form>
+
+      <div class="success-screen" id="successScreen">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-11"/></svg>
+        </div>
+        <h3>Thank you, <em id="successName">friend</em>.</h3>
+        <p>Your contribution has been added to the SoTL register for RMIT Vietnam — a record of teaching scholarship as it grows and circulates.</p>
+        <div class="success-actions">
+          <button type="button" class="btn btn-primary" onclick="location.reload()">Submit another</button>
+          <a href="https://www.rmit.edu.vn" class="btn btn-secondary">Back to RMIT</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="conf-section" id="conference">
+  <div class="conf-wrap">
+    <div class="conf-banner">
+      <div class="text">
+        <span class="badge">↳ Conference</span>
+        <h4>SoTL Conference in Melbourne</h4>
+        <p>Considering presenting your work? Submissions are due 10 June 2026. The conference takes place 7 October 2026 at Storey Hall, RMIT Melbourne.</p>
+      </div>
+      <div class="conf-ctas">
+        <a href="https://www.rmit.edu.au/events/2026/october/sotl-2026#submit" target="_blank" rel="noopener" class="conf-cta primary">Submit an Abstract →</a>
+        <a href="https://www.rmit.edu.au/events/2026/october/sotl-2026" target="_blank" rel="noopener" class="conf-cta secondary">Conference details →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-wrap">
+    <div class="footer-top">
+      <div>
+        <h4>SoTL in Motion</h4>
+        <p>A SoTL register for RMIT Vietnam — the Scholarship of Teaching and Learning as it grows and circulates.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a class="contact-name">Dr. Ebony Coletu</a>
+        <a href="mailto:ebony.coletu@rmit.edu.vn">ebony.coletu@rmit.edu.vn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 RMIT University Vietnam · CRICOS provider number: 00122A</span>
+      <span>SoTL in Motion</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwrqdP0PRAlgDOmnkFfqnX5ShnbxpDuhsdLAzTlr2ZFGEpVM1FPZfixETfLSfKWPBBA/exec";
+
+  let currentStep = 1;
+  const totalSteps = 4;
+  const form = document.getElementById('sotlForm');
+  const progressSteps = document.querySelectorAll('.progress-step');
+  const formSteps = document.querySelectorAll('.form-step');
+  const successScreen = document.getElementById('successScreen');
+
+  function goToStep(n) {
+    if (n < 1 || n > totalSteps) return;
+    formSteps.forEach(s => s.classList.remove('active'));
+    document.querySelector(`.form-step[data-step="${n}"]`).classList.add('active');
+    progressSteps.forEach(s => {
+      const num = parseInt(s.dataset.step);
+      s.classList.remove('active', 'complete');
+      if (num < n) s.classList.add('complete');
+      if (num === n) s.classList.add('active');
+    });
+    currentStep = n;
+    if (n === 4) populateReview();
+    document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function validateStep(n) {
+    const step = document.querySelector(`.form-step[data-step="${n}"]`);
+    let valid = true;
+    step.querySelectorAll('input[required], textarea[required]').forEach(input => {
+      const field = input.closest('.field');
+      field.classList.remove('error');
+      if (!input.value.trim()) {
+        field.classList.add('error');
+        valid = false;
+      } else if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value)) {
+        field.classList.add('error');
+        valid = false;
+      }
+    });
+    if (n === 2) {
+      const group = step.querySelector('.card-radios[data-name="working"]');
+      if (group) {
+        const field = group.closest('.field');
+        const checked = group.querySelector('input[type="radio"]:checked');
+        if (!checked) { field.classList.add('error'); valid = false; }
+        else field.classList.remove('error');
+      }
+    }
+    return valid;
+  }
+
+  document.querySelectorAll('[data-action="next"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (validateStep(currentStep)) goToStep(currentStep + 1);
+    });
+  });
+  document.querySelectorAll('[data-action="prev"]').forEach(btn => {
+    btn.addEventListener('click', () => goToStep(currentStep - 1));
+  });
+
+  progressSteps.forEach(s => {
+    s.addEventListener('click', () => {
+      const n = parseInt(s.dataset.step);
+      if (n < currentStep) goToStep(n);
+      else if (n > currentStep) {
+        for (let i = currentStep; i < n; i++) if (!validateStep(i)) return;
+        goToStep(n);
+      }
+    });
+  });
+
+  document.querySelectorAll('.card-radios').forEach(group => {
+    const labels = group.querySelectorAll('label');
+    labels.forEach(lbl => {
+      lbl.addEventListener('click', () => {
+        labels.forEach(l => l.classList.remove('selected'));
+        lbl.classList.add('selected');
+        const radio = lbl.querySelector('input[type="radio"]');
+        if (radio) radio.checked = true;
+        const field = lbl.closest('.field');
+        if (field) field.classList.remove('error');
+      });
+    });
+  });
+
+  document.querySelectorAll('.char-counter').forEach(counter => {
+    const targetName = counter.dataset.target;
+    const input = form.querySelector(`[name="${targetName}"]`);
+    if (!input) return;
+    const max = parseInt(input.getAttribute('maxlength')) || 0;
+    const update = () => {
+      const len = input.value.length;
+      counter.textContent = `${len} / ${max}`;
+      counter.style.color = len > max * 0.9 ? 'var(--rmit-red)' : 'var(--muted)';
+    };
+    input.addEventListener('input', update);
+    update();
+  });
+
+  form.querySelectorAll('input, textarea').forEach(input => {
+    input.addEventListener('input', () => {
+      const field = input.closest('.field');
+      if (field && field.classList.contains('error') && input.value.trim()) {
+        field.classList.remove('error');
+      }
+    });
+  });
+
+  document.querySelectorAll('.repeater-add').forEach(addBtn => {
+    addBtn.addEventListener('click', () => {
+      const targetId = addBtn.dataset.target;
+      const container = document.getElementById(targetId);
+      const template = container.querySelector('.repeater-item');
+      const clone = template.cloneNode(true);
+      clone.querySelector('input').value = '';
+      container.appendChild(clone);
+      wireRepeaterRemove(clone.querySelector('.repeater-remove'));
+      clone.querySelector('input').focus();
+    });
+  });
+
+  function wireRepeaterRemove(btn) {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.repeater-item');
+      const container = item.parentElement;
+      if (container.querySelectorAll('.repeater-item').length > 1) {
+        item.remove();
+      } else {
+        item.querySelector('input').value = '';
+      }
+    });
+  }
+  document.querySelectorAll('.repeater-remove').forEach(wireRepeaterRemove);
+
+  function collectRepeater(repeaterId) {
+    const container = document.getElementById(repeaterId);
+    const values = [];
+    container.querySelectorAll('input').forEach(input => {
+      const v = input.value.trim();
+      if (v) values.push(v);
+    });
+    return values;
+  }
+
+  const REVIEW_FIELDS = [
+    { name: 'name', label: 'Name' },
+    { name: 'email', label: 'Email' },
+    { name: 'role', label: 'Role' },
+    { name: 'years', label: 'Years at RMIT VN' },
+    { name: 'working', label: 'Project status' },
+    { name: 'launched', label: 'What launched it' },
+    { name: 'format', label: 'Dissemination format' },
+    { name: 'defines', label: 'Defines SoTL' },
+    { name: 'artifacts', label: 'Links & artifacts', repeater: 'artifactsRepeater' },
+    { name: 'collaborators', label: 'Collaborators', repeater: 'collaboratorsRepeater' },
+    { name: 'join', label: 'Join the group' },
+    { name: 'conference', label: 'Conference interest' },
+  ];
+
+  function populateReview() {
+    const data = new FormData(form);
+    const list = document.getElementById('reviewList');
+    list.innerHTML = '';
+    REVIEW_FIELDS.forEach(f => {
+      let val;
+      if (f.repeater) {
+        const items = collectRepeater(f.repeater);
+        val = items.join('\n');
+      } else {
+        val = data.get(f.name);
+      }
+      const row = document.createElement('div');
+      row.className = 'review-row';
+      const isEmpty = !val || !val.toString().trim();
+      row.innerHTML = `
+        <div class="lbl">${f.label}</div>
+        <div class="val ${isEmpty ? 'empty' : ''}">${isEmpty ? 'Not provided' : escapeHtml(val)}</div>
+      `;
+      list.appendChild(row);
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    const data = new FormData(form);
+    const payload = {};
+    data.forEach((v, k) => {
+      if (k === 'artifact' || k === 'collaborator') return;
+      payload[k] = v;
+    });
+    payload.artifacts = collectRepeater('artifactsRepeater');
+    payload.collaborators = collectRepeater('collaboratorsRepeater');
+    payload.submittedAt = new Date().toISOString();
+
+    try {
+      if (GOOGLE_SCRIPT_URL) {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } else {
+        console.log('[SoTL in Motion] Submission (no endpoint configured):', payload);
+        await new Promise(r => setTimeout(r, 700));
+      }
+
+      form.style.display = 'none';
+      document.getElementById('progressBar').style.display = 'none';
+      document.getElementById('successName').textContent = payload.name || 'friend';
+      successScreen.classList.add('show');
+      successScreen.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    } catch (err) {
+      console.error(err);
+      btn.disabled = false;
+      btn.textContent = 'Try again';
+      alert('Something went wrong. Please try again or contact Dr. Ebony Coletu at ebony.coletu@rmit.edu.vn');
+    }
+  });
+</script>
+
+</body>
+</html>
